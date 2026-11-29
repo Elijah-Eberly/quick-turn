@@ -1,39 +1,110 @@
+import java.util.ArrayList;
+
 public class QuickTurn {
     private static String action;
-    private static RollSet template;
+    private static ArrayList<RollSet> templates = new ArrayList<>();
 
     public static void main(String[] args) {
-        template = new RollSet("EMPTY");
         begin();
     }
 
-    public static void begin() {
+    private static void begin() {
         while (true) {
-            action = IO.readln("Enter Command:\n1.CREATE\n2.USE\n3.EXIT\n");
+            action = IO.readln("Enter Command:\n1.CREATE\n2.USE\n3.DELETE\n4.EXIT\n");
             if (action.equals("1") || action.equals("CREATE")) {
                 while (true) {
-                    action = IO.readln("Enter a name for this template:\n");
-                    if (action.equals("EMPTY")) {
+                    action = IO.readln("(CREATE) Enter a name for this template or EXIT:\n");
+                    if (action.equals("EXIT")) {
+                        break;
+                    } else if (action.equals("LIST")) {
                         IO.println("Invalid Name");
                         IO.readln("");
+                    } else if (findRollSet(action) != null) {
+                        IO.println("Name \"" + action + "\" Already Used");
+                        IO.readln("");
                     } else {
-                        template = new RollSet(action);
+                        templates.add(new RollSet(action));
                         break;
                     }
                 }
             } else if (action.equals("2") || action.equals("USE")) {
-                if (template.getName().equals("EMPTY")) {
-                    IO.println("No Template");
+                if (templates.size() == 0) {
+                    IO.println("No Templates");
                     IO.readln("");
                 } else {
-                    template.rollDice();
+                    while (true) {
+                        String name = IO.readln("(USE) Enter the template name, LIST, or EXIT:\n");
+                        if (name.equals("LIST")) {
+                            for (RollSet template : templates) {
+                                IO.println(template.getName());
+                            }
+                            IO.readln("");
+                        } else if (name.equals("EXIT")) {
+                            break;
+                        } else {
+                            RollSet template = findRollSet(name);
+                            if (template == null) {
+                                IO.println("No Template Named \"" + name + "\"");
+                                IO.readln("");
+                            } else {
+                                template.rollDice();
+                            }
+                        }
+                    }
                 }
-            } else if (action.equals("3") || action.equals("EXIT")) {
+            } else if (action.equals("3") || action.equals("DELETE")) {
+                if (templates.size() == 0) {
+                    IO.println("No Templates");
+                    IO.readln("");
+                } else {
+                    while (true) {
+                        String name = IO.readln("(DELETE) Enter the template name, LIST, or EXIT:\n");
+                        if (name.equals("LIST")) {
+                            for (RollSet template : templates) {
+                                IO.println(template.getName());
+                            }
+                            IO.readln("");
+                        } else if (name.equals("EXIT")) {
+                            break;
+                        } else {
+                            RollSet template = findRollSet(name);
+                            if (template == null) {
+                                IO.println("No Template Named \"" + name + "\"");
+                                IO.readln("");
+                            } else {
+                                while (true) {
+                                    action = IO.readln("Delete \"" + name + "\"? YES or NO:\n");
+                                    if (action.equals("YES")) {
+                                        templates.remove(template);
+                                        IO.println("\"" + name + "\" Deleted");
+                                        IO.readln("");
+                                        break;
+                                    } else if (action.equals("NO")) {
+                                        break;
+                                    } else {
+                                        IO.println("Invalid Command");
+                                        IO.readln("");
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            } else if (action.equals("4") || action.equals("EXIT")) {
                 break;
             } else {
                 IO.println("Invalid Command");
                 IO.readln("");
             }
         }
+    }
+
+    private static RollSet findRollSet(String name) {
+        for (RollSet template : templates) {
+            if (name.equals(template.getName())) {
+                return template;
+            }
+        }
+        return null;
     }
 }
