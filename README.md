@@ -60,7 +60,7 @@ When available the DEFAULT command will use the default file (QuickTurnTemplates
 
 ## Demo
 
-[[[https://www.loom.com/Quick-Turn-Demo/](https://www.loom.com/share/9a74ab6acd9b40d5809aa23de762d174)]]
+[https://www.loom.com/Quick-Turn-Demo/](https://www.loom.com/share/9a74ab6acd9b40d5809aa23de762d174)
 
 ## Author
 
