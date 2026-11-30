@@ -1,4 +1,10 @@
 import java.util.ArrayList;
+import java.io.ObjectOutputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.FileInputStream;
+import java.io.EOFException;
 
 public class QuickTurn {
     private static String action;
@@ -6,11 +12,12 @@ public class QuickTurn {
 
     public static void main(String[] args) {
         begin();
+        return;
     }
 
     private static void begin() {
         while (true) {
-            action = IO.readln("Enter Command:\n1.CREATE\n2.USE\n3.DELETE\n4.EXIT\n");
+            action = IO.readln("Enter Command:\n1.CREATE\n2.USE\n3.DELETE\n4.SAVE\n5.LOAD\n6.EXIT\n");
             if (action.equals("1") || action.equals("CREATE")) {
                 while (true) {
                     action = IO.readln("(CREATE) Enter a name for this template or EXIT:\n");
@@ -90,7 +97,34 @@ public class QuickTurn {
                         }
                     }
                 }
-            } else if (action.equals("4") || action.equals("EXIT")) {
+            } else if (action.equals("4") || action.equals("SAVE")) {
+                try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream("QuickTurn.txt"))){
+                    for (RollSet template : templates) {
+                        oos.writeObject(template);
+                    }
+                    IO.println("File Saved");
+                    IO.readln("");
+                } catch (IOException e) {
+                    IO.println("Error");
+                    IO.readln("");
+                }
+            } else if (action.equals("5") || action.equals("LOAD")) {
+                try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream("QuickTurn.txt"))) {
+                    templates.clear();
+                    while (true) {
+                        templates.add((RollSet) ois.readObject());
+                    }
+                } catch (EOFException e) {
+                    IO.println("File Loaded");
+                    IO.readln("");
+                } catch (IOException e) {
+                    IO.println("No File");
+                    IO.readln("");
+                } catch (ClassNotFoundException e) {
+                    IO.println("Error");
+                    IO.readln("");
+                }
+            } else if (action.equals("6") || action.equals("EXIT")) {
                 break;
             } else {
                 IO.println("Invalid Command");

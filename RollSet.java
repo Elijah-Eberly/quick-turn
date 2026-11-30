@@ -1,4 +1,6 @@
-public class RollSet {
+import java.io.Serializable;
+
+public class RollSet implements  Serializable {
     private String name;
     private int hitMod;
     private int numberOfSides;
@@ -12,6 +14,14 @@ public class RollSet {
         if (!name.equals("EMPTY")) {
             createSet();
         }
+    }
+
+    public RollSet(String name, int hitMod, int numberOfSides, int numberOfDice, int damageMod) {
+        this.name = name;
+        this.hitMod = hitMod;
+        this.numberOfSides = numberOfSides;
+        this.numberOfDice = numberOfDice;
+        this.damageMod = damageMod;
     }
 
     private void createSet() {
