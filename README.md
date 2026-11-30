@@ -1,4 +1,4 @@
-# NPC-Turns
+# Quick-Turn
 
 Rolls saved hit and damage dice quickly.
 
