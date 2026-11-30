@@ -42,21 +42,21 @@ When available the DEFAULT command will use the default file (QuickTurnTemplates
 
 ## Roadmap
 
--[X] Templates can be created
--[X] Templates can be rolled
--[X] Templates can be deleted
--[X] The output is readable
--[X] The program can be exited
--[X] The program doesn't crash
--[X] Nonsensical rolls cannot be used
--[X] Everything loops until exited
--[X] Multiple templates can be created and used
--[X] Everything works correctly
--[X] The templates can be saved
--[X] The templates can be loaded
--[X] Different saves can be used
--[X] All dice can be rolled at once to create an environment
--[X] Confirmation for deletion, saving and loading
+- [X] Templates can be created
+- [X] Templates can be rolled
+- [X] Templates can be deleted
+- [X] The output is readable
+- [X] The program can be exited
+- [X] The program doesn't crash
+- [X] Nonsensical rolls cannot be used
+- [X] Everything loops until exited
+- [X] Multiple templates can be created and used
+- [X] Everything works correctly
+- [X] The templates can be saved
+- [X] The templates can be loaded
+- [X] Different saves can be used
+- [X] All dice can be rolled at once to create an environment
+- [X] Confirmation for deletion, saving and loading
 
 ## Demo
 
