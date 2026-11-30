@@ -31,14 +31,14 @@ Must have a recent version of java installed to run this program. both the Quick
 
 After QuickTurn.java is set up and running, the program prompts the user and shows the commands they can use. The commands are case sensitive and the numbers next to them may be used instead when numbered. Sometimes there will be nothing that you are prompted for but it will be awaiting an input. In these cases what the user types will not be used so just press enter. These are there so that the user can read rolls or errors for as long as they want before moving on.
 The CREATE command creates a template with a set of dice to roll. Then the user is prompted for a name (no repeats) and for the details of the dice in the template.
-The USE command will roll the dice of a template. The user is prompted for the name of the template and the dice of that template are rolled.
-The DELETE command will prompt the user for a template to be deleted.
-The SAVE command will prompt the user for a file to save the current templates in.
-The LOAD command will prompt the user for a file to load the current templates from.
-The EXIT command will leave the section you are in or the program.
-When available the LIST command will list all the current templates.
-When available the ALL command will roll the dice of all the templates one at a time.
-When available the DEFAULT command will use the default file (QuickTurnTemplates.txt).
+- The USE command will roll the dice of a template. The user is prompted for the name of the template and the dice of that template are rolled.
+- The DELETE command will prompt the user for a template to be deleted.
+- The SAVE command will prompt the user for a file to save the current templates in.
+- The LOAD command will prompt the user for a file to load the current templates from.
+- The EXIT command will leave the section you are in or the program.
+- When available the LIST command will list all the current templates.
+- When available the ALL command will roll the dice of all the templates one at a time.
+- When available the DEFAULT command will use the default file (QuickTurnTemplates.txt).
 
 ## Roadmap
 
