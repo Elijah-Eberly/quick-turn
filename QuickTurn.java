@@ -61,7 +61,7 @@ public class QuickTurn {
             IO.readln("");
         } else {
             while (true) {
-                String name = IO.readln("(USE) Enter the template name, LIST, or EXIT:\n");
+                String name = IO.readln("(USE) Enter the template name, ALL, LIST, or EXIT:\n");
                 if (name.equals("LIST")) {
                     for (RollSet template : templates) {
                         IO.println(template.getName());
@@ -69,6 +69,10 @@ public class QuickTurn {
                     IO.readln("");
                 } else if (name.equals("EXIT")) {
                     break;
+                } else if (name.equals("ALL")) {
+                    for (RollSet template : templates) {
+                        template.rollDice();
+                    }
                 } else {
                     RollSet template = findRollSet(name);
                     if (template == null) {
@@ -123,33 +127,78 @@ public class QuickTurn {
     }
 
     private static void save() {
-        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream("QuickTurnTemplates.txt"))){
-            for (RollSet template : templates) {
-                oos.writeObject(template);
+        while (true) {
+            String fileName = IO.readln("(SAVE) Enter a name for the file, DEFAULT, or EXIT:\n");
+            if (fileName.equals("EXIT")) {
+                break;
+            } else {
+                if (fileName.equals("DEFAULT")) {
+                    fileName = "QuickTurnTemplates";
+                }
+                while (true) {
+                    action = IO.readln("Save to \"" + fileName + ".txt\"? YES or NO:\n");
+                    if (action.equals("YES")) {
+                        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(fileName + ".txt"))){
+                            for (RollSet template : templates) {
+                                oos.writeObject(template);
+                            }
+                            IO.println("\"" + fileName + ".txt\" Saved");
+                            IO.readln("");
+                            break;
+                        } catch (IOException e) {
+                            IO.println("Error");
+                            IO.readln("");
+                        }
+                    } else if (action.equals("NO")) {
+                        break;
+                    } else {
+                        IO.println("Invalid Command");
+                        IO.readln("");
+                    }
+                }
             }
-            IO.println("File Saved");
-            IO.readln("");
-        } catch (IOException e) {
-            IO.println("Error");
-            IO.readln("");
         }
     }
 
     private static void load() {
-        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream("QuickTurnTemplates.txt"))) {
-            templates.clear();
-            while (true) {
-                templates.add((RollSet) ois.readObject());
+        while (true) {
+            String fileName = IO.readln("(LOAD) Enter the file name, DEFAULT, or EXIT:\n");
+            if (fileName.equals("EXIT")) {
+                break;
+            } else {
+                if (fileName.equals("DEFAULT")) {
+                    fileName = "QuickTurnTemplates";
+                }
+                while (true) {
+                    action = IO.readln("Load \"" + fileName + ".txt\"? YES or NO:\n");
+                    if (action.equals("YES")) {
+                        action = "No Templates";
+                        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(fileName + ".txt"))) {
+                            templates.clear();
+                            action = "\"" + fileName + ".txt\" Loaded";
+                            while (true) {
+                                templates.add((RollSet) ois.readObject());
+                            }
+                        } catch (EOFException e) {
+                            IO.println(action);
+                            IO.readln("");
+                            break;
+                        } catch (IOException e) {
+                            IO.println("No Templates");
+                            IO.readln("");
+                            break;
+                        } catch (ClassNotFoundException e) {
+                            IO.println("Error");
+                            IO.readln("");
+                        }
+                    } else if (action.equals("NO")) {
+                        break;
+                    } else {
+                        IO.println("Invalid Command");
+                        IO.readln("");
+                    }
+                }
             }
-        } catch (EOFException e) {
-            IO.println("File Loaded");
-            IO.readln("");
-        } catch (IOException e) {
-            IO.println("No File");
-            IO.readln("");
-        } catch (ClassNotFoundException e) {
-            IO.println("Error");
-            IO.readln("");
         }
     }
 
