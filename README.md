@@ -52,10 +52,10 @@ The CREATE command creates a template with a set of dice to roll. Then the user 
 - [X] Everything loops until exited
 - [X] Multiple templates can be created and used
 - [X] Everything works correctly
-- [X] The templates can be saved
-- [X] The templates can be loaded
-- [X] Different saves can be used
-- [X] All dice can be rolled at once to create an environment
+- [X] The templates can be saved (schedule feature)
+- [X] The templates can be loaded (schedule feature)
+- [X] Different saves can be used (schedule feature)
+- [X] All dice can be rolled at once to create an environment (schedule feature)
 - [X] Confirmation for deletion, saving and loading
 
 ## Demo
